@@ -3,6 +3,23 @@
 /**
  * 简单的早报测试脚本
  */
+
+// 抑制 RSSHub 的警告日志（可选）
+if (process.env.SUPPRESS_WARNINGS !== 'false') {
+  const originalError = console.error;
+  console.error = (...args: any[]) => {
+    const message = args.join(' ');
+    if (
+      message.includes('Cache not available') ||
+      message.includes('ambiguous argument') ||
+      message.includes('fatal:')
+    ) {
+      return; // 抑制这些警告
+    }
+    originalError(...args);
+  };
+}
+
 import * as RSSHub from 'rsshub';
 
 async function testSingleSource(): Promise<void> {

@@ -10,6 +10,23 @@
  * bun dev tech               # 获取科技早报
  * bun dev zaobao,kr36,huxiu  # 自定义订阅源
  */
+
+// 抑制 RSSHub 的警告日志（可选）
+if (process.env.SUPPRESS_WARNINGS !== 'false') {
+  const originalError = console.error;
+  console.error = (...args: any[]) => {
+    const message = args.join(' ');
+    if (
+      message.includes('Cache not available') ||
+      message.includes('ambiguous argument') ||
+      message.includes('fatal:')
+    ) {
+      return; // 抑制这些警告
+    }
+    originalError(...args);
+  };
+}
+
 import { morningPaperSources, morningPaperPresets } from './morning-paper/config.js';
 import { fetchPreset, fetchMorningPapers } from './morning-paper/fetch.js';
 import { formatAsPlainText } from './morning-paper/formatter.js';

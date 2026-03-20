@@ -1,49 +1,209 @@
 # RSSHub 客户端
 
-一个基于 **TypeScript + Node.js/Bun** 的 RSSHub 客户端，用于轻松获取和管理 RSS 订阅信息。
+基于 **TypeScript + Bun** 的 RSSHub 客户端，轻松获取和管理 RSS 订阅信息。
 
-## ✨ 100% TypeScript - 类型安全，易于维护！
+## ✨ 特性
 
-**项目已完成 TypeScript 迁移，所有功能测试通过！** [查看迁移详情 →](MIGRATION_COMPLETE.md)
+- 🔷 **TypeScript** - 完整类型定义，类型安全
+- 🌅 **早报工具** - 一键获取多个订阅源
+- 🎨 **多种格式** - text/json/markdown/brief
+- 🤖 **AI 友好** - 格式化输出，适合 AI 总结
+- ⚡ **高性能** - 支持 Bun 运行时
 
-## ⭐ 早报获取工具
-
-一键获取多个早报订阅源，格式化输出，适合交给 AI 总结！
+## 📦 安装
 
 ```bash
-# 快速开始
+# 克隆项目
+git clone <your-repo-url>
+cd rsshub
+
+# 安装依赖
+bun install
+```
+
+## 🚀 快速开始
+
+### 获取早报
+
+```bash
+# 简要早报（2个订阅源）
 bun run dev.ts brief
 
-# 获取全部早报
+# 基础早报（3个订阅源）
+bun run dev.ts basic
+
+# 科技早报（3个订阅源）
+bun run dev.ts tech
+
+# 全部早报（6个订阅源）
 bun run dev.ts all
 
 # 自定义订阅源
 bun run dev.ts zaobao,kr36,huxiu
 ```
 
-**[查看早报工具快速指南 →](QUICKSTART.md)**
-
-## 功能特性
-
-- 🔷 **100% TypeScript** - 完整的类型定义，类型安全
-- 🌅 **早报获取工具** - 一键获取多个订阅源的早报资讯
-- ✅ **零类型错误** - 所有代码通过类型检查
-- 🎯 **智能提示** - IDE 自动补全和类型提示
-- 🚀 简单易用的 API
-- 📡 支持所有 RSSHub 路由
-- 🔧 自动 XML 解析为 JSON
-- 🎨 多种输出格式（text/json/markdown/brief）
-- 💻 功能强大的 CLI 工具
-- ⚡ 支持 Node.js 和 Bun 运行时
-- 🤖 适合 AI 集成和处理
-
-## 安装
-
-### 使用 npm
+### CLI 工具
 
 ```bash
-npm install
+# 列出所有订阅源
+bun run morning-paper/cli.ts list
+
+# 指定格式输出
+bun run morning-paper/cli.ts brief --format json
+bun run morning-paper/cli.ts brief --format markdown
+
+# 保存到文件
+bun run morning-paper/cli.ts brief --output paper.txt
 ```
+
+## 📰 可用订阅源
+
+| 代码 | 名称 | 说明 |
+|------|------|------|
+| `zaobao` | 联合早报 | 实时新闻 |
+| `zaobaoWorld` | 联合早报国际 | 国际新闻 |
+| `huxiu` | 虎嗅 | 专栏文章 |
+| `kr36` | 36氪 | 快讯 |
+| `sspai` | 少数派 | 最新文章 |
+| `huxiuLatest` | 虎嗅最新 | 最新资讯 |
+
+## 🔧 开发
+
+```bash
+# 类型检查
+bun x tsc --noEmit
+
+# 编译
+bun x tsc
+
+# 测试
+bun run test-morning.ts
+
+# 验证
+bun run verify.ts
+```
+
+## 📁 项目结构
+
+```
+rsshub/
+├── dev.ts                      # 主入口
+├── morning-paper/
+│   ├── types.ts                # 类型定义
+│   ├── config.ts               # 订阅源配置
+│   ├── fetch.ts                # 数据获取
+│   ├── formatter.ts            # 格式化
+│   └── cli.ts                  # CLI 工具
+└── src/
+    ├── index.ts                # RSSHub 客户端
+    └── types.ts                # 类型定义
+```
+
+## 📝 配置
+
+### 添加自定义订阅源
+
+编辑 `morning-paper/config.ts`：
+
+```typescript
+export const morningPaperSources: SourceConfigs = {
+  mySource: {
+    name: '我的订阅源',
+    route: '/path/to/route',
+    description: '描述'
+  },
+  // ...
+};
+```
+
+### 环境变量
+
+创建 `.env` 文件：
+
+```env
+# 抑制警告日志
+SUPPRESS_WARNINGS=true
+
+# 请求延迟（毫秒）
+REQUEST_DELAY=1000
+```
+
+## ⚠️ 注意事项
+
+### 关于警告信息
+
+运行时可能会看到 `Cache not available` 警告，这是正常的，**不影响任何功能**。
+
+这个警告来自 RSSHub npm 包，表示没有配置 Redis 缓存。对于个人使用完全没问题。
+
+如果想隐藏警告：
+
+```bash
+# Windows PowerShell
+bun run dev.ts brief 2>$null
+
+# Linux/Mac
+bun run dev.ts brief 2>/dev/null
+```
+
+## 🤖 与 AI 集成
+
+### 方式 1: 复制粘贴
+
+```bash
+bun run dev.ts brief
+```
+
+复制输出内容，发送给 AI：
+
+```
+请帮我总结以下早报，提取重点：
+[粘贴内容]
+```
+
+### 方式 2: JSON 格式
+
+```bash
+bun run morning-paper/cli.ts brief --format json > paper.json
+```
+
+将 JSON 发送给 AI API 处理。
+
+## 📚 示例
+
+### 基础使用
+
+```typescript
+import { fetchMorningPapers } from './morning-paper/fetch.js';
+import { formatAsPlainText } from './morning-paper/formatter.js';
+
+const sources = [
+  { name: '联合早报', route: '/zaobao/realtime', description: '...' },
+  { name: '36氪', route: '/36kr/news/latest', description: '...' }
+];
+
+const results = await fetchMorningPapers(sources);
+const data = results.map(r => r.success ? r.data : null);
+const output = formatAsPlainText(sources, data);
+
+console.log(output);
+```
+
+## 📄 许可证
+
+MIT License
+
+## 🤝 贡献
+
+欢迎提交 Issue 和 Pull Request！
+
+## 🔗 相关资源
+
+- [RSSHub 官方文档](https://docs.rsshub.app/)
+- [RSSHub 路由列表](https://docs.rsshub.app/routes/)
+- [Bun 文档](https://bun.sh/docs)
+- [TypeScript 文档](https://www.typescriptlang.org/docs/)
+
 
 ### 使用 bun
 
